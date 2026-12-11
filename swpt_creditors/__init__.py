@@ -199,7 +199,7 @@ class Configuration(metaclass=MetaEnvReader):
 
     SQLALCHEMY_DATABASE_URI = ""
     SQLALCHEMY_ENGINE_OPTIONS: _engine_options = _engine_options(
-        '{"pool_size": 0}'
+        '{"pool_size": 0, "pool_pre_ping": true}'
     )
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     SQLALCHEMY_ECHO = False
