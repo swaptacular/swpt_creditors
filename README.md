@@ -215,8 +215,20 @@ container allows you to execute the following *documented commands*:
   the command that will be executed if no arguments are passed to the
   entrypoint.
 
-  **IMPORTANT NOTE: For each database instance, you must start exactly
-  one container with this command.**
+  **For each database instance, run exactly one container
+  using either `all` or `tasks`. Never run both for the same
+  database.**
+
+* `tasks`
+
+  Processes log additions and ledger updates, and runs all five
+  table scanners. Run `webserver` (including Oathkeeper),
+  `consume_messages` and `flush_all` in separate containers to
+  provide the other services.
+
+  Use this mode in place of `all` when deploying these services
+  separately. It skips their startup even when their process counts
+  are nonzero.
 
 * `configure`
 
