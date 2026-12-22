@@ -141,9 +141,13 @@ case $1 in
         shift
         exec flask swpt_creditors flush_messages $signal_name "$@"
         ;;
-    all)
-        # Spawns all the necessary processes in one container.
-        generate_oathkeeper_configuration
+    all | tasks)
+        if [ "$1" = "all" ]; then
+            generate_oathkeeper_configuration
+            export SWPT_START_EXTRA_SERVICES=true
+        else
+            export SWPT_START_EXTRA_SERVICES=false
+        fi
         exec supervisord -c "$APP_ROOT_DIR/supervisord-all.conf"
         ;;
     await_migrations)
